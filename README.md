@@ -474,10 +474,19 @@ still finds and reads it, where the native `hidden` attribute would remove it fo
 
 A value too long for the room it is given is cut short with `data-clipped`. The element keeps to one line and ends in
 an ellipsis, so a reader can tell at a glance that there is more to it than what is shown. The box draws the ellipsis,
-so a link inside it is cut as plain text is. The focus mark of that link still shows whole.
+so a link inside it is cut as plain text is. The cut falls at the edge of the box, which is what a cell set flush
+against the next one needs.
 
 ```html
-<dd data-clipped><a href="https://example.com/a/very/long/address">https://example.com/a/very/long/address</a></dd>
+<td data-clipped>Annual report on teaching and learning</td>
+```
+
+A box with room around it clips `bleed` instead. The clip then stands clear of the box, so the focus mark of a link
+inside shows whole while the ellipsis still cuts at the edge. Give it only where that room exists, or a glyph is
+painted over whatever the box stands against.
+
+```html
+<dd data-clipped="bleed"><a href="https://example.com/a/long/address">https://example.com/a/long/address</a></dd>
 ```
 
 # Support
