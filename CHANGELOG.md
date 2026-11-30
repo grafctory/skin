@@ -8,7 +8,9 @@ to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 > [!NOTE]
 > Published as `@grafctory/skin` from version 0.3.1; earlier versions were published as `@metreeca/skin`.
 
-## [0.4.0](https://github.com/grafctory/skin/compare/v0.3.2...HEAD)
+## [Unreleased](https://github.com/grafctory/skin/compare/v0.4.0...HEAD)
+
+## [0.4.0](https://github.com/grafctory/skin/compare/v0.3.2...v0.4.0) - 2026-11-30
 
 ### Added
 
