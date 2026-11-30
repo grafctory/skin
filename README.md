@@ -470,6 +470,16 @@ still finds and reads it, where the native `hidden` attribute would remove it fo
 <p role="status" data-offscreen>Card moved to Done.</p>
 ```
 
+## Clipped Content
+
+A value too long for the room it is given is cut short with `data-clipped`. The element keeps to one line and ends in
+an ellipsis, so a reader can tell at a glance that there is more to it than what is shown. The box draws the ellipsis,
+so a link inside it is cut as plain text is. The focus mark of that link still shows whole.
+
+```html
+<dd data-clipped><a href="https://example.com/a/very/long/address">https://example.com/a/very/long/address</a></dd>
+```
+
 # Support
 
 - open an [issue](https://github.com/grafctory/skin/issues) to report a problem or to suggest a new feature

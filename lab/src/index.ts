@@ -195,7 +195,7 @@ render(".faces", faces.map(([token, label]) => `<button type="button" class="fac
 	style="font-family: ${reference(token)}">
 	<span class="glyphs">Ag</span>
 	<span class="alphabet">ABCDEFGHIJKLM NOPQRSTUVWXYZ<br>abcdefghijklm nopqrstuvwxyz<br>0123456789 &amp;@#?!</span>
-	<span class="label"><span class="name">${label}</span><span class="value">${short(token)}</span></span>
+	<span class="label"><span class="name">${label}</span><span class="value" data-clipped>${short(token)}</span></span>
 </button>`).join(""));
 
 render("[data-rows='type']", [
@@ -270,18 +270,18 @@ render(".stage", `
 		${tag("backgroundColorSunken")}
 		<button type="button" class="card" ${handle("backgroundColorRaised")}
 			style="background-color: ${reference("backgroundColorRaised")}; box-shadow: ${reference("boxShadowRaised")}">
-			<span class="name">${short("backgroundColorRaised")}</span><span class="value">with box-shadow-raised</span>
+			<span class="name">${short("backgroundColorRaised")}</span><span class="value" data-clipped>with box-shadow-raised</span>
 		</button>
 		<button type="button" class="card" ${handle("backgroundColorOverlay")}
 			style="background-color: ${reference("backgroundColorOverlay")}; box-shadow: ${reference("boxShadowOverlay")}">
-			<span class="name">${short("backgroundColorOverlay")}</span><span class="value">with box-shadow-overlay</span>
+			<span class="name">${short("backgroundColorOverlay")}</span><span class="value" data-clipped>with box-shadow-overlay</span>
 		</button>
 	</div>
 	<div class="panel backdrop">
 		${tag("backdropFilterGlass")}
 		<button type="button" class="card float" ${handle("backgroundColorGlass")}
 			style="background-color: ${reference("backgroundColorGlass")}; backdrop-filter: ${reference("backdropFilterGlass")}">
-			<span class="name">${short("backgroundColorGlass")}</span><span class="value">gathers floating controls</span>
+			<span class="name">${short("backgroundColorGlass")}</span><span class="value" data-clipped>gathers floating controls</span>
 		</button>
 	</div>
 	<div class="panel page">
@@ -289,7 +289,7 @@ render(".stage", `
 		<span class="blanket" style="background-color: ${reference("backgroundColorBlanket")}"></span>
 		<button type="button" class="card float" ${handle("backgroundColorBlanket")}
 			style="background-color: ${reference("backgroundColorOverlay")}; box-shadow: ${reference("boxShadowOverlay")}">
-			<span class="name">${short("backgroundColorBlanket")}</span><span class="value">dims what a modal covers</span>
+			<span class="name">${short("backgroundColorBlanket")}</span><span class="value" data-clipped>dims what a modal covers</span>
 		</button>
 	</div>
 `);
@@ -312,7 +312,7 @@ render("[data-rows='motions']", [
 
 render(".stack", tokens.filter(token => /^zIndex/.test(token)).map((token, index) =>
 	`<button type="button" class="card" ${handle(token)} style="--lab-index: ${index}; z-index: ${reference(token)}">
-		<span class="name">${short(token)}</span><span class="value" data-value="${token}"></span>
+		<span class="name">${short(token)}</span><span class="value" data-clipped data-value="${token}"></span>
 	</button>`
 ).reverse().join(""));
 
@@ -378,7 +378,7 @@ function handle(token: Token): string {
  */
 function chip(token: Token, sample: string): string {
 	return `<button type="button" class="chip" ${handle(token)}>${sample}<span class="label">
-		<span class="name">${short(token)}</span><span class="value" data-value="${token}"></span>
+		<span class="name">${short(token)}</span><span class="value" data-clipped data-value="${token}"></span>
 	</span></button>`;
 }
 
@@ -438,7 +438,7 @@ function tag(token: Token): string {
 function row(token: Token, visual: string): string {
 	return `<div class="row">
 		<button type="button" class="token" ${handle(token)}>${short(token)}</button>
-		<span class="value" data-value="${token}"></span>
+		<span class="value" data-clipped data-value="${token}"></span>
 		${visual}
 	</div>`;
 }

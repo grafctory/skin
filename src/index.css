@@ -127,4 +127,19 @@
         border: 0;
     }
 
+    /*
+     * An element marked data-clipped keeps to one line and is cut short with an ellipsis where its content outruns
+     * it, so a reader can tell there is more to a value than what is shown. The ellipsis is drawn by the box rather
+     * than by what it holds, since no inline element cuts itself, so marking the box cuts a link and a plain run of
+     * text alike. The clip reaches past the box, clear of the focus mark of a link inside it, so the mark shows
+     * whole while the ellipsis still cuts at the edge, where the box ends for the reader.
+     */
+
+    [data-clipped] {
+        overflow: clip;
+        overflow-clip-margin: var(--skin--spacing-050);
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+
 }

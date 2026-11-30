@@ -471,11 +471,8 @@ main > section {
 }
 
 .value {
-    overflow: hidden;
     font-family: var(--skin--font-family-mono);
     font-size: var(--skin--font-size-small);
-    white-space: nowrap;
-    text-overflow: ellipsis;
     color: var(--skin--color-label);
 }
 

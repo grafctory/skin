@@ -10,6 +10,11 @@ to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [0.4.0](https://github.com/grafctory/skin/compare/v0.3.2...HEAD)
 
+### Added
+
+- `data-clipped` - keeps an element to one line and cuts it short with an ellipsis where the room runs out; the box
+  draws the ellipsis, so a link inside it is cut as plain text is, and the focus mark of that link still shows whole
+
 ## [0.3.2](https://github.com/grafctory/skin/compare/v0.3.1...v0.3.2) - 2026-11-26
 
 ### Changed
