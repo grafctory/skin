@@ -104,7 +104,12 @@ const roles: readonly Role[] = [
 	{ token: "colorFlag", budget: "text", use: "Flags, as text or mark" },
 	{ token: "colorFail", budget: "text", use: "Failures, as text or mark" },
 	{ token: "colorFocus", budget: "mark", use: "The focus ring" },
-	{ token: "colorSelected", budget: "text", use: "Selected items on a pressed fill", ground: "backgroundColorPressed" },
+	{
+		token: "colorSelected",
+		budget: "text",
+		use: "Selected items on a pressed fill",
+		ground: "backgroundColorPressed"
+	},
 	{ token: "colorOver", budget: "text", use: "Text over the caution fill", ground: "colorWarn" },
 	{ token: "colorDisabled", budget: "none", use: "Disabled controls" },
 	{ token: "colorPlaceholder", budget: "none", use: "Placeholders" }
@@ -123,7 +128,7 @@ const editor: readonly (readonly Token[])[] = [
 	["colorWhite", "colorRedSubtle", "colorYellowSubtle", "colorGreenSubtle", "colorBlueSubtle", "colorPurpleSubtle"]
 ];
 
-const bars: readonly number[] =[72, 58, 90, 44, 66, 81, 37, 53, 62];
+const bars: readonly number[] = [72, 58, 90, 44, 66, 81, 37, 53, 62];
 
 const map: readonly number[] = [
 	1, 1, 2, 2, 2, 3, 3, 3,
@@ -172,10 +177,10 @@ render("[data-chips='fills']", fills.map(token => chip(token, swatch(token))).jo
 render(".ramps", ramps.map(([name, pattern]) => `<div class="ramp">
 	<span class="ramp-name">${name}</span>
 	<div class="cells">${tokens.filter(token => pattern.test(token)).map(token =>
-		`<button type="button" class="cell" data-ink ${handle(token)} style="background-color: ${reference(token)}">
+	`<button type="button" class="cell" data-ink ${handle(token)} style="background-color: ${reference(token)}">
 			${token.slice(-3)}
 		</button>`
-	).join("")}</div>
+).join("")}</div>
 </div>`).join(""));
 
 render(".series", `<div class="bars">${tokens.filter(token => /^colorSeries\d$/.test(token)).map((token, index) =>
@@ -226,7 +231,7 @@ render("[data-rows='type']", [
 	)),
 	row("lineHeight", specimen(`line-height: ${reference("lineHeight")}`,
 		"Running text is set on the base line height, which holds a paragraph together at the measure a page allows "
-		+ "while leaving room enough between lines for the eye to find the start of the next one."
+		+"while leaving room enough between lines for the eye to find the start of the next one."
 	)),
 	row("lineHeightDisplay", specimen(
 		`line-height: ${reference("lineHeightDisplay")}; font-size: calc(${reference("fontSizeHeading")} * 2); font-family: ${reference("fontFamilyHeading")}; font-weight: ${reference("fontWeightStrong")}`,
@@ -234,7 +239,7 @@ render("[data-rows='type']", [
 	)),
 	row("inlineSizeProse", specimen(`max-inline-size: ${reference("inlineSizeProse")}`,
 		"Prose is held to a comfortable reading measure, so a line of running text stays short enough for the eye to "
-		+ "travel back to the start of the next one without losing its place, however wide the column it sits in grows."
+		+"travel back to the start of the next one without losing its place, however wide the column it sits in grows."
 	))
 ].join(""));
 
@@ -783,7 +788,7 @@ function home(): void {
 
 		event.preventDefault();
 
-		history.replaceState(history.state, "", location.pathname + location.search);
+		history.replaceState(history.state, "", location.pathname+location.search);
 		window.scrollTo({ top: 0 });
 
 	});
@@ -891,7 +896,7 @@ function contrast(x: Rgba, y: Rgba): number {
 
 	const [lx, ly] = [luminance(x), luminance(y)];
 
-	return (Math.max(lx, ly) + 0.05) / (Math.min(lx, ly) + 0.05);
+	return (Math.max(lx, ly)+0.05)/(Math.min(lx, ly)+0.05);
 
 }
 
@@ -904,11 +909,11 @@ function contrast(x: Rgba, y: Rgba): number {
  */
 function luminance([r, g, b]: Rgba): number {
 
-	const linear = (channel: number): number => channel / 255 <= 0.04045
-		? channel / 255 / 12.92
-		: ((channel / 255 + 0.055) / 1.055) ** 2.4;
+	const linear = (channel: number): number => channel/255 <= 0.04045
+		? channel/255/12.92
+		: ((channel/255+0.055)/1.055)**2.4;
 
-	return 0.2126 * linear(r) + 0.7152 * linear(g) + 0.0722 * linear(b);
+	return 0.2126*linear(r)+0.7152*linear(g)+0.0722*linear(b);
 
 }
 

@@ -84,7 +84,6 @@
      * The root keeps the size the reader set, so a rem means that setting wherever it is read, as it does in a media
      * query. The base size stated against it then resolves to one length at every depth, and the page takes it here.
      */
-
     body {
         font-size: var(--skin--font-size);
     }
@@ -95,7 +94,6 @@
      * pins a scheme is not left with the colours of the page around it. The page colours are restated there too,
      * since the island would otherwise inherit them as the root resolved them.
      */
-
     [data-scheme="light"] {
         color-scheme: light;
     }
@@ -114,7 +112,6 @@
      * tree, for text only a screen reader needs, as a status region or the name of a control shown as an icon.
      * Clipping keeps it from opening a scrollbar, and the unwrapped line keeps its words read out as one run.
      */
-
     [data-offscreen] {
         position: absolute;
         width: 1px;
@@ -134,7 +131,6 @@
      * text alike. The cut falls at the edge of the box, so a box set flush against its neighbour, as a table cell is,
      * paints nothing over it.
      */
-
     [data-clipped] {
         overflow: clip;
         text-overflow: ellipsis;
@@ -146,7 +142,6 @@
      * while the ellipsis still cuts at the edge. The room is the caller's to give: short of it, the mark shows at
      * the price of a glyph painted over whatever the box stands against.
      */
-
     [data-clipped="bleed"] {
         overflow-clip-margin: var(--skin--spacing-050);
     }

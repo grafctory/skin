@@ -1132,23 +1132,47 @@ main > section {
 }
 
 @container style(--skin--viewport-small: on) {
-    .switch[data-token="viewportSmall"] > .led { background-color: var(--skin--color-pass); }
-    .switch[data-token="viewportSmall"] > .name::after { content: " on"; color: var(--skin--color-pass-stroke); }
+    .switch[data-token="viewportSmall"] > .led {
+        background-color: var(--skin--color-pass);
+    }
+
+    .switch[data-token="viewportSmall"] > .name::after {
+        content: " on";
+        color: var(--skin--color-pass-stroke);
+    }
 }
 
 @container style(--skin--viewport-medium: on) {
-    .switch[data-token="viewportMedium"] > .led { background-color: var(--skin--color-pass); }
-    .switch[data-token="viewportMedium"] > .name::after { content: " on"; color: var(--skin--color-pass-stroke); }
+    .switch[data-token="viewportMedium"] > .led {
+        background-color: var(--skin--color-pass);
+    }
+
+    .switch[data-token="viewportMedium"] > .name::after {
+        content: " on";
+        color: var(--skin--color-pass-stroke);
+    }
 }
 
 @container style(--skin--viewport-large: on) {
-    .switch[data-token="viewportLarge"] > .led { background-color: var(--skin--color-pass); }
-    .switch[data-token="viewportLarge"] > .name::after { content: " on"; color: var(--skin--color-pass-stroke); }
+    .switch[data-token="viewportLarge"] > .led {
+        background-color: var(--skin--color-pass);
+    }
+
+    .switch[data-token="viewportLarge"] > .name::after {
+        content: " on";
+        color: var(--skin--color-pass-stroke);
+    }
 }
 
 @container style(--skin--viewport-xlarge: on) {
-    .switch[data-token="viewportXlarge"] > .led { background-color: var(--skin--color-pass); }
-    .switch[data-token="viewportXlarge"] > .name::after { content: " on"; color: var(--skin--color-pass-stroke); }
+    .switch[data-token="viewportXlarge"] > .led {
+        background-color: var(--skin--color-pass);
+    }
+
+    .switch[data-token="viewportXlarge"] > .name::after {
+        content: " on";
+        color: var(--skin--color-pass-stroke);
+    }
 }
 
 
