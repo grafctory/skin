@@ -10,6 +10,12 @@ to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased](https://github.com/grafctory/skin/compare/v0.4.0...HEAD)
 
+### Fixed
+
+- A line holding inline code now keeps the spacing of the lines around it, rather than standing about 3px apart: the
+  tint behind a code span fills the line instead of growing it, and the mono face of each preset sits its baseline
+  where the text face does
+
 ## [0.4.0](https://github.com/grafctory/skin/compare/v0.3.2...v0.4.0) - 2026-11-30
 
 ### Added

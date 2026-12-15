@@ -183,6 +183,8 @@ the way an app would, so it states values rather than defining tokens, and stays
   `@font-face` rule its package's `index.css` publishes with the `url()` pointing at the package file and
   `size-adjust` set to the share measured for the pair; it does **NOT** import that package, whose faces would load
   unscaled under their own family, and the suite fails once the restated faces drift from those the package publishes
+- the mono face **ALWAYS** takes the ascent and descent of the text face, through `ascent-override`,
+  `descent-override` and `line-gap-override` divided by the share; see [Mono Line Metrics](#mono-line-metrics)
 - every font token **ALWAYS** follows the face it leads with by a metric-matched fallback, `Skin <Face> Fallback`,
   declared in the preset over platform faces alone (`local()`, never `url()`), with `size-adjust`, `ascent-override`,
   `descent-override` and `line-gap-override` stated, and one face per design system weight, regular for `100 500` and
@@ -202,6 +204,25 @@ The face packages stay in `dependencies`, so every consumer installs the faces o
 `src/index.test.ts` holds every file under `presets/` to the rules above, so a new preset is checked once it is added
 there. It does **not** hold a preset's colours to their budget: `colors.test.ts` evaluates the default colours alone,
 so a preset restating a colour anchor rechecks its figures as an app supplying its own brand does.
+
+## Mono Line Metrics
+
+A line box is aligned on the baseline, and each face sets its baseline at a height of its own within the line. A
+mono face whose ascent and descent differ from the text face's would add its difference to every line holding code,
+about 0.7px at the Roboto body size, so the lines of a paragraph would drift apart. Restating the text face's metrics on
+the mono face puts both baselines at one height, and those lines keep the spacing of the lines around them.
+
+| Pair                    | Text ascent / descent | Mono override, at the share |
+|-------------------------|-----------------------|-----------------------------|
+| Roboto with Roboto Mono | 92.77% / 24.41%       | 99.76% / 26.25% at `93%`    |
+| Inter with Geist Mono   | 96.88% / 24.12%       | 100.91% / 25.13% at `96%`   |
+
+The ascent and descent are those the browser lays out with: `hhea` for Roboto, which leaves `USE_TYPO_METRICS` off,
+and `OS/2` typo for Inter, which sets it. The mono fallback follows the overridden web face, so it takes the text
+face's figures divided by its own `size-adjust`. Retuning a share re-derives both.
+
+The suite checks that the mono face states the overrides, **NOT** their figures. In Chrome on macOS, a four-line
+paragraph holding code spans now runs 0.4px taller than four plain lines, a residue left by rounding to whole pixels.
 
 ## Fallback Faces
 

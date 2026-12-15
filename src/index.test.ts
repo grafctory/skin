@@ -299,17 +299,20 @@ describe("presets", () => {
 		});
 
 		/*
-		 * A mono face runs wider than the text face it is paired with, so a preset adjusts it on the face itself: code
-		 * then matches the text wherever the mono family is set, not only where a rule restates a size.
+		 * A mono face runs wider than the text face it is paired with, and sets its baseline at another height within
+		 * the line, so a preset adjusts it on the face itself: code then matches the text in size, and leaves the line
+		 * spacing as it was, wherever the mono family is set, not only where a rule restates a size.
 		 */
 
-		it("adjusts the size of the mono face it sets", () => {
+		it("adjusts the size and the vertical metrics of the mono face it sets", () => {
 
 			const mono = assignments
 				.filter(([ token ]) => token === "--skin--font-family-mono")
 				.flatMap(([ , value ]) => Array.from(value.matchAll(/^\s*"([^"]+)"/g), ([ , family ]) => family));
 
-			expect(mono.map(family => own.get(family)?.every(face => /^\d+(\.\d+)?%$/.test(face.adjust)))).toEqual(
+			expect(mono.map(family => own.get(family)?.every(({ adjust, ascent, descent, gap }) => [
+				adjust, ascent, descent, gap
+			].every(metric => percentage.test(metric))))).toEqual(
 				mono.map(() => true)
 			);
 
@@ -378,14 +381,14 @@ describe("presets", () => {
 
 			const bundled = Array.from(own.values()).filter(faces => faces.every(({ src }) => src !== ""));
 
-			const restated = bundled.map(faces => faces.map(({ family, adjust, ...face }) => face));
+			const restated = bundled.map(faces => faces.map(({ family, adjust, ascent, descent, gap, ...face }) => face));
 
 			const published = bundled.map(faces => {
 
 				const pkg = faces[0]?.src.match(/^@fontsource-variable\/[^/]+/)?.[0] ?? "";
 
 				return parse(readFileSync(new URL(`../node_modules/${ pkg }/index.css`, import.meta.url), "utf-8"))
-					.map(({ family, adjust, ...face }) => ({ ...face, src: `${ pkg }/${ face.src.replace(/^\.\//, "") }` }));
+					.map(({ family, adjust, ascent, descent, gap, ...face }) => ({ ...face, src:`${ pkg }/${ face.src.replace(/^\.\//, "") }` }));
 
 			});
 
