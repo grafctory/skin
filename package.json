@@ -80,7 +80,7 @@
     "@types/node": "^22.20.4",
     "typedoc": "^0.28.20",
     "typescript": "^6.0.3",
-    "vite": "^8.3.6",
+    "vite": "^8.4.4",
     "vitest": "^5.0.5"
   },
   "allowScripts": {
