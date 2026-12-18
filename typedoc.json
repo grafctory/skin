@@ -1,4 +1,5 @@
 {
+  "tsconfig": "./tsconfig.build.json",
   "intentionallyNotExported": [
     "index.core.ts:Alias",
     "index.core.ts:Literal",
@@ -6,13 +7,13 @@
     "index.core.ts:Slot",
     "index.core.ts:Hue"
   ],
-  "tsconfig": "./tsconfig.build.json",
+  "hostedBaseUrl": "https://grafctory.github.io/skin/",
   "includeVersion": true,
   "excludeExternals": true,
+  "sortEntryPoints": false,
   "sort": [
     "source-order"
   ],
-  "sortEntryPoints": false,
   "categorizeByGroup": true,
   "groupOrder": [
     "Variables",
@@ -21,11 +22,18 @@
     "*"
   ],
   "useFirstParagraphOfCommentAsSummary": true,
+  "highlightLanguages": [
+    "shell",
+    "typescript",
+    "tsx",
+    "css",
+    "html"
+  ],
   "favicon": "https://www.metreeca.com/200.svg",
   "sourceLinkExternal": true,
   "markdownLinkExternal": true,
   "navigationLinks": {
-    "Specimen":"https://grafctory.github.io/skin/lab/",
+    "Specimen": "https://grafctory.github.io/skin/lab/",
     "GitHub": "https://github.com/grafctory/skin"
   },
   "githubPages": false,
@@ -33,12 +41,5 @@
   "customFooterHtml": "<a href='https://www.metreeca.com/' style='display: flex; align-items: center; gap: 0.25em'><img src='https://www.metreeca.com/200.svg' alt='Metreeca' style='width: 1.25em; height: 1.25em;'/><span>Copyright © 2026 Metreeca · Grafctory™ is a trademark of Metreeca srl</span></a>",
   "headings": {
     "readme": false
-  },
-  "highlightLanguages": [
-    "shell",
-    "typescript",
-    "tsx",
-    "css",
-    "html"
-  ]
+  }
 }
