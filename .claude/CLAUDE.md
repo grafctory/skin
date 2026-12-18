@@ -18,6 +18,26 @@ description: Development guidelines and conventions for the @grafctory/skin pack
 - [Tableau 10](https://www.tableau.com/blog/colors-upgrade-tableau-10-56782) and
   [ColorBrewer Paired](https://colorbrewer2.org/#type=qualitative&scheme=Paired&n=4) - the sources of the series slots
   and the area classes
+- [@csstools/css-color-parser](https://github.com/csstools/postcss-plugins/tree/HEAD/packages/css-color-parser) - parses
+  the token colours the contrast suite checks
+- [@csstools/css-parser-algorithms](https://github.com/csstools/postcss-plugins/tree/HEAD/packages/css-parser-algorithms) -
+  CSS parsing behind the colour parser
+- [@csstools/css-tokenizer](https://github.com/csstools/postcss-plugins/tree/HEAD/packages/css-tokenizer) - CSS
+  tokenizer behind the colour parser
+- [@csstools/color-helpers](https://github.com/csstools/postcss-plugins/tree/HEAD/packages/color-helpers) - colour space
+  conversions behind the contrast and gamut checks
+- [@fontsource-variable/inter](https://fontsource.org/fonts/inter) - variable typeface a preset ships
+  ([GitHub](https://github.com/fontsource/font-files/tree/HEAD/fonts/variable/inter))
+- [@fontsource-variable/inter-tight](https://fontsource.org/fonts/inter-tight) - variable typeface a preset ships
+  ([GitHub](https://github.com/fontsource/font-files/tree/HEAD/fonts/variable/inter-tight))
+- [@fontsource-variable/roboto](https://fontsource.org/fonts/roboto) - variable typeface a preset ships
+  ([GitHub](https://github.com/fontsource/font-files/tree/HEAD/fonts/variable/roboto))
+- [@fontsource-variable/roboto-condensed](https://fontsource.org/fonts/roboto-condensed) - variable typeface a preset
+  ships ([GitHub](https://github.com/fontsource/font-files/tree/HEAD/fonts/variable/roboto-condensed))
+- [@fontsource-variable/roboto-mono](https://fontsource.org/fonts/roboto-mono) - variable typeface a preset ships
+  ([GitHub](https://github.com/fontsource/font-files/tree/HEAD/fonts/variable/roboto-mono))
+- [@fontsource-variable/geist-mono](https://fontsource.org/fonts/geist-mono) - variable typeface a preset ships
+  ([GitHub](https://github.com/fontsource/font-files/tree/HEAD/fonts/variable/geist-mono))
 
 > [!CAUTION]
 >
